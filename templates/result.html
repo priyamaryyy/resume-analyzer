@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>{{ role | capitalize }} Resume Score</h1>
+        <h2>{{ score }}%</h2>
+
+        <canvas id="scoreChart" width="250" height="250"></canvas>
+
+        <div class="box">
+            <h3>✔ Skills Found</h3>
+            <ul>
+                {% for skill in found %}
+                  <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3>✘ Missing Skills</h3>
+            <ul>
+                {% for skill in missing %}
+                  <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a href="/">← Analyze Another Resume</a>
+    </div>
+
+<script>
+const ctx = document.getElementById('scoreChart').getContext('2d');
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Match', 'Missing'],
+        datasets: [{
+            data: [{{ score }}, {{ 100 - score }}]
+        }]
+    },
+    options: {
+        responsive: false,
+        cutout: "60%",
+        plugins: { legend: { display: false }}
+    }
+});
+</script>
+
+</body>
+</html>
